@@ -77,16 +77,6 @@ Open an empty Notepad, then type in the Claude Code chat:
 - It uses the main screen only. The PC must stay unlocked and awake.
 - Clicks do nothing? The program may run as administrator. Start it normally.
 
-## Disclaimer
-
-LoomCursor is free and comes "as is", without any warranty. Claude can make mistakes, and it works with your real mouse and keyboard.
-
-You use it at your own risk. You are responsible for what it does on your PC, also when the dialog allowed itself because nobody answered. As far as the law allows, the author is not liable for any damage, such as lost files, lost work or changed models.
-
-Back up your files first, and check the result.
-
-This is a personal project. It is not made or supported by Anthropic, Autodesk or pyRevit.
-
 ## Update
 
 Type these in a terminal, one at a time. Then close Claude Code and open it again.
@@ -144,3 +134,15 @@ loomcursor/
   tests/                   checks for developers
   docs/                    the pictures above
 ```
+
+## License and disclaimer
+
+Free to use, change and share under the [MIT License](LICENSE).
+
+LoomCursor comes "as is", without any warranty. Claude can make mistakes, and it works with your real mouse and keyboard.
+
+You use it at your own risk. You are responsible for what it does on your PC, also when the dialog allowed itself because nobody answered. As far as the law allows, the author is not liable for any damage, such as lost files, lost work or changed models.
+
+Back up your files first, and check the result.
+
+This is a personal project. It is not made or supported by Anthropic, Autodesk or pyRevit.
