@@ -17,7 +17,7 @@ If an API or a command can do the job, Claude uses that first. It is faster.
 
 ## How it works
 
-1. A dialog asks you once per job. **No answer in 5 seconds means yes.**
+1. A dialog asks you once per job. **No answer in 15 seconds means yes.**
 2. Claude looks at the screen, clicks or types, and looks again. A green glow shows it is working.
 3. Claude checks the result and gives the PC back.
 
@@ -26,7 +26,7 @@ If an API or a command can do the job, Claude uses that first. It is faster.
 | read before it starts | press **Show steps**, the countdown stops |
 | refuse | press **Don't allow** |
 | pause | nudge the mouse |
-| stop | press **Stop** or **Esc** in Claude Code. The mouse stops and the glow goes off |
+| stop | press **Stop** in the row above the chat box. The mouse stops and the glow goes off. **Esc** works too |
 
 ## Install
 
@@ -84,11 +84,12 @@ Open an empty Notepad, then type in the Claude Code chat:
 | **Skill** `take-the-mouse` | The instructions Claude reads: when to use the mouse, how to ask, how to work safely, tips for Revit. Claude loads it when a job needs it, or when you type `/loomcursor:take-the-mouse` |
 | **Script** `job.ps1` | Shows the dialog and the green glow, keeps the approval |
 | **Script** `hand.ps1` | Takes screenshots, moves the mouse, clicks and types |
+| **Stop button** `register.tsx` | Shows the row with **Stop** above the chat box, only while Claude has the mouse |
 | **Hook** `SessionEnd` | Runs by itself when a Claude Code session ends, and removes the approval that session asked for |
 
 What happens, step by step:
 
-<img src="docs/flow.png" width="600" alt="You ask Claude for something. If an API or a command can do it, the mouse is not needed. If not, a dialog asks. Allowed, or no answer in 5 seconds: the green glow goes on, and Claude looks at the screen and does one small step, again and again until it is finished. Then it checks the result and gives the PC back.">
+<img src="docs/flow.png" width="600" alt="You ask Claude for something. If an API or a command can do it, the mouse is not needed. If not, a dialog asks. Allowed, or no answer in 15 seconds: the green glow goes on, and Claude looks at the screen and does one small step, again and again until it is finished. Then it checks the result and gives the PC back.">
 
 *Drawn by LoomCursor itself, with the mouse, in a drawing app.*
 
@@ -99,7 +100,8 @@ Between jobs nothing runs in the background.
 ```
 loomcursor/
   .claude-plugin/          name, version, description
-  hooks/hooks.json         the hook
+  hooks/                   the Stop button, and the clean-up when a session ends
+  types/                   types for the Stop button
   skills/take-the-mouse/   SKILL.md, job.ps1, hand.ps1
   tests/                   checks for developers
   docs/                    the pictures above

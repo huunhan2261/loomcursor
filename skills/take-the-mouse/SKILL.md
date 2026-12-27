@@ -1,6 +1,6 @@
 ---
 name: take-the-mouse
-description: Work Revit and other BIM or CAD programs on this Windows PC with the real mouse and keyboard, as the partner of the pyRevit AI agent. Use for what pyRevit, the API or an MCP tool cannot do (save, sync, export, print, add-in windows, dialogs that block Revit, programs without an API), or when the result is clearly better by hand, e.g. placing and lining up tags, dimensions and text on a sheet. Also when the user asks Claude to take over the mouse, or a task in any Windows app is stuck on something only the screen offers. Not for web pages or for filming. Windows only. Asks once per job in a dialog that allows itself after 5 seconds, then works on alone.
+description: Work Revit and other BIM or CAD programs on this Windows PC with the real mouse and keyboard, as the partner of the pyRevit AI agent. Use for what pyRevit, the API or an MCP tool cannot do (save, sync, export, print, add-in windows, dialogs that block Revit, programs without an API), or when the result is clearly better by hand, e.g. placing and lining up tags, dimensions and text on a sheet. Also when the user asks Claude to take over the mouse, or a task in any Windows app is stuck on something only the screen offers. Not for web pages or for filming. Windows only. Asks once per job in a dialog that allows itself after 15 seconds, then works on alone.
 ---
 
 # Take the mouse
@@ -21,7 +21,7 @@ Split the job and give each part to the first one that does it well:
 **A better way exists, but the user named this skill?** Say so in the chat in one or two sentences, with what each way costs, and let them choose before you open the dialog. They choose the mouse: go on without arguing.
 
 ## 2. One approval for the whole job
-The user is often away from the PC, so the dialog allows itself after 5 seconds unless they press "Don't allow". Say everything beforehand, in the dialog, in short plain words:
+The user is often away from the PC, so the dialog allows itself after 15 seconds unless they press "Don't allow". Say everything beforehand, in the dialog, in short plain words:
 - the apps and files, the result wanted, and the steps in short
 - everything that will be saved, overwritten, synced, deleted, sent or installed: name each one, the approval then covers it. What cannot be undone (sync, overwrite, delete, send) goes in only if the user asked for it in the chat: nobody may be there to say no
 - original or copy, about how long

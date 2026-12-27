@@ -1,5 +1,6 @@
 {
-  "description": "Gives the PC back when the Claude Code session that borrowed it ends",
+  "description": "A Stop button while the mouse is in use, and gives the PC back when the Claude Code session that borrowed it ends",
+  "modules": ["./register.tsx"],
   "hooks": {
     "SessionEnd": [
       { "hooks": [ { "type": "command", "command": "pwsh", "args": ["-NoProfile", "-File", "${CLAUDE_PLUGIN_ROOT}/skills/take-the-mouse/job.ps1", "-SessionEnd"], "timeout": 10 } ] }

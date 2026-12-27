@@ -1,12 +1,12 @@
 #Requires -Version 7.0
 # The user's approval and the sign that the PC is in use. hand.ps1 refuses to act without the approval written here.
-#   job.ps1 -Ask -App "notepad" -Why "To print the 12 reports to PDF." -Plan "1. ...`n2. ..." -Changes "Creates 12 PDFs in ..." -Minutes 7      asks; allows itself after 5 s when nobody presses a button; then the border shows
+#   job.ps1 -Ask -App "notepad" -Why "To print the 12 reports to PDF." -Plan "1. ...`n2. ..." -Changes "Creates 12 PDFs in ..." -Minutes 7      asks; allows itself after 15 s when nobody presses a button; then the border shows
 #   job.ps1 -Done            gives the PC back: border off, approval gone
 #   Stop or Esc in Claude Code does the same: the border sees it in the session's log
 #   job.ps1 -SessionEnd      the same from the plugin hook, only if the session that ends is the one that asked
 # The dialog and the border never take the focus, and screenshots and recordings do not show the border.
 param([switch]$Ask, [switch]$Done, [switch]$SessionEnd, [switch]$Border, [string]$App, [string]$Why, [string]$Plan, [string]$Changes, [int]$Minutes,
-    [int]$WaitSeconds = 5, [string]$Picture, [string]$Theme, [string]$Dir = "$env:LOCALAPPDATA\loomcursor")
+    [int]$WaitSeconds = 15, [string]$Picture, [string]$Theme, [string]$Dir = "$env:LOCALAPPDATA\loomcursor")
 $ErrorActionPreference = "Stop"; $grant = "$Dir\grant.json"; $paused = "$Dir\paused"
 if ($SessionEnd) { if (![IO.File]::Exists($grant)) { return }; $s = ([Console]::In.ReadToEnd() | ConvertFrom-Json).session_id
     if (!$s -or (Get-Content -LiteralPath $grant -Raw | ConvertFrom-Json).session -ne $s) { return }; $Done = $true }
