@@ -77,6 +77,36 @@ Open an empty Notepad, then type in the Claude Code chat:
 - It uses the main screen only. The PC must stay unlocked and awake.
 - Clicks do nothing? The program may run as administrator. Start it normally.
 
+## Update
+
+Type these in a terminal, one at a time. Then close Claude Code and open it again.
+
+```
+claude plugin marketplace update loomcursor
+```
+
+```
+claude plugin update loomcursor@loomcursor
+```
+
+## Uninstall
+
+**1.** Remove the plugin.
+
+```
+claude plugin uninstall loomcursor@loomcursor
+```
+
+**2.** Remove its GitHub source.
+
+```
+claude plugin marketplace remove loomcursor
+```
+
+**3.** Close Claude Code and open it again.
+
+PowerShell 7 stays on your PC. Your own files are not touched.
+
 ## What is inside
 
 | Part | What it does |
