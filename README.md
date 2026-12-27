@@ -77,4 +77,35 @@ Open an empty Notepad, then type in the Claude Code chat:
 - It uses the main screen only. The PC must stay unlocked and awake.
 - Clicks do nothing? The program may run as administrator. Start it normally.
 
-Self-checks: `pwsh -File tests/test.ps1`
+## What is inside
+
+| Part | What it does |
+|---|---|
+| **Skill** `take-the-mouse` | The instructions Claude reads: when to use the mouse, how to ask, how to work safely, tips for Revit. Claude loads it when a job needs it, or when you type `/loomcursor:take-the-mouse` |
+| **Script** `job.ps1` | Shows the dialog and the green glow, keeps the approval |
+| **Script** `hand.ps1` | Takes screenshots, moves the mouse, clicks and types |
+| **Hook** `SessionEnd` | Runs by itself when a Claude Code session ends, and removes the approval that session asked for |
+
+How they work together:
+
+```
+You ask for something
+  -> Claude reads the skill
+  -> job.ps1 shows the dialog
+  -> allowed: job.ps1 saves the approval and turns the glow on
+  -> hand.ps1 checks the approval, then clicks and types   (repeats)
+  -> job.ps1 removes the approval and turns the glow off
+```
+
+The approval is a small file, `%LOCALAPPDATA%\loomcursor\grant.json`. Without it, `hand.ps1` does not click or type.
+
+Between jobs nothing runs in the background.
+
+```
+loomcursor/
+  .claude-plugin/          name, version, description
+  hooks/hooks.json         the hook
+  skills/take-the-mouse/   SKILL.md, job.ps1, hand.ps1
+  tests/                   checks for developers
+  docs/                    the picture above
+```
