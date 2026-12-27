@@ -1,0 +1,8 @@
+{
+  "name": "loomcursor",
+  "description": "LoomCursor: Claude works Revit and other BIM programs with your mouse and keyboard, side by side with the pyRevit AI agent.",
+  "owner": { "name": "ArchiLoom" },
+  "plugins": [
+    { "name": "loomcursor", "source": "./", "description": "Claude works Revit and other BIM programs with your real mouse and keyboard. One dialog per job, it allows itself after 5 seconds." }
+  ]
+}

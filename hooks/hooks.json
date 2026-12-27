@@ -1,0 +1,8 @@
+{
+  "description": "Gives the PC back when the Claude Code session that borrowed it ends",
+  "hooks": {
+    "SessionEnd": [
+      { "hooks": [ { "type": "command", "command": "pwsh", "args": ["-NoProfile", "-File", "${CLAUDE_PLUGIN_ROOT}/skills/take-the-mouse/job.ps1", "-SessionEnd"], "timeout": 10 } ] }
+    ]
+  }
+}
