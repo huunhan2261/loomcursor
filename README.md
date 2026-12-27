@@ -1,12 +1,14 @@
 # LoomCursor
 
-A Claude Code plugin for architects and BIM people on Windows. Claude works Revit and other BIM programs with your real mouse and keyboard, side by side with the pyRevit AI agent.
+A Claude Code plugin for Windows. Claude works almost any desktop program with your real mouse and keyboard, the way a person does: it looks at the screen, clicks and types.
+
+It is not tied to one program. It is made with architects and BIM people in mind, so it comes with extra guidance for Revit and works side by side with the pyRevit AI agent. AutoCAD, Navisworks, Rhino, SketchUp, office programs and small in-house tools are worked the same way.
 
 ![The approval dialog](docs/dialog.png)
 
-Use it for what an API cannot do: save, sync, export and print, add-in windows, dialogs that block Revit, programs without an API, and work that looks better done by hand, such as tidying tags on a sheet.
+Use it for what an API cannot do: save, sync, export and print, add-in windows, dialogs that block a program, programs without an API, and work that looks better done by hand, such as tidying tags on a sheet.
 
-> **Status:** the self-checks pass, but it has not yet been tried on real Revit projects. Start with a copy of your model.
+> **Status:** the self-checks pass, but it has not yet been tried on real projects. Start with a copy of your file.
 
 ## How it works
 
@@ -69,6 +71,7 @@ Type in Claude Code:
 - **An add-in without an API:** "Open the add-in's export window, choose the settings from this list and run it."
 - **AutoCAD:** "Open these 5 drawings and run the clean-up add-in on a copy of each."
 - **Navisworks:** "Save a picture of each saved viewpoint."
+- **Any other program:** "Open these 12 reports in the old report viewer and print each one to PDF."
 
 Claude normally starts the plugin by itself when it is needed. You can also type `/loomcursor:take-the-mouse`.
 
