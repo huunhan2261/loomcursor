@@ -28,4 +28,4 @@ foreach ($c in @("other", $true), @("mine", $false)) { @{ apps = @("x"); session
     if ((Test-Path "$tmp\grant.json") -eq $c[1]) { "ok   session `"$($c[0])`" ends" } else { "FAIL session $($c[0]) ends"; $bad++ } }
 $f = Join-Path $env:TEMP "loomcursor-test.png"; & $h -App nosuchapp -Do "shot $f" | Out-Null
 if ((Get-Item $f).Length -gt 1000) { "ok   shot" } else { "FAIL shot"; $bad++ }; Remove-Item -LiteralPath $f
-"test_pause", "test_dialog" | % -Parallel { $o = pwsh -NoProfile -File "$using:PSScriptRoot\$_.ps1"; [pscustomobject]@{ o = $o; bad = $LASTEXITCODE } } | % { $_.o; $bad += $_.bad }; exit $bad
+"test_pause", "test_dialog", "test_stop" | % -Parallel { $o = pwsh -NoProfile -File "$using:PSScriptRoot\$_.ps1"; [pscustomobject]@{ o = $o; bad = $LASTEXITCODE } } | % { $_.o; $bad += $_.bad }; exit $bad

@@ -2,6 +2,7 @@
 # The user's approval and the sign that the PC is in use. hand.ps1 refuses to act without the approval written here.
 #   job.ps1 -Ask -App "notepad" -Why "To print the 12 reports to PDF." -Plan "1. ...`n2. ..." -Changes "Creates 12 PDFs in ..." -Minutes 7      asks; allows itself after 5 s when nobody presses a button; then the border shows
 #   job.ps1 -Done            gives the PC back: border off, approval gone
+#   Stop or Esc in Claude Code does the same: the border sees it in the session's log
 #   job.ps1 -SessionEnd      the same from the plugin hook, only if the session that ends is the one that asked
 # The dialog and the border never take the focus, and screenshots and recordings do not show the border.
 param([switch]$Ask, [switch]$Done, [switch]$SessionEnd, [switch]$Border, [string]$App, [string]$Why, [string]$Plan, [string]$Changes, [int]$Minutes,
@@ -42,7 +43,7 @@ if ($Ask) {
 <DockPanel Margin="0,22,0,0" LastChildFill="False"><Button x:Name="more" Content="Show steps" Background="Transparent" Foreground="$soft" FontSize="13" Padding="0"/><Button x:Name="yes" DockPanel.Dock="Right" Content="Allow" MinWidth="120" Background="$go" Foreground="$goInk"/><Button x:Name="no" DockPanel.Dock="Right" Content="Don't allow" Margin="0,0,10,0"/></DockPanel></StackPanel></Border></Grid></Window>
 "@
     $w.FindName("t").Text = "Claude needs your mouse and keyboard in $(($App -split "," | % Trim) -join ", ")"; $w.FindName("y").Text = $Why; $w.FindName("d").Text = "About $Minutes min"; $w.FindName("p").Text = $Plan; $w.FindName("c").Text = $Changes
-    $w.FindName("m").Text = "Takes screenshots, ends after $limit min. Nudge the mouse to pause. To stop, tell Claude in the chat. Starts by itself in $WaitSeconds s. Need time to read? Press Show steps, that stops the countdown."; $w.FindName("yes").Content = "Allow ($WaitSeconds)"
+    $w.FindName("m").Text = "Takes screenshots, ends after $limit min. Nudge the mouse to pause. To stop, press Stop or Esc in Claude Code. Starts by itself in $WaitSeconds s. Need time to read? Press Show steps, that stops the countdown."; $w.FindName("yes").Content = "Allow ($WaitSeconds)"
     # the dialog can wait for minutes, so the clock moves on with the real time
     $clock = { $n = Get-Date; $from = $n.Minute; $len = [Math]::Min($Minutes, 59.9)
         $w.FindName("k").Data = [Windows.Media.Geometry]::Parse("M70,70 L$(Pt $from 60) A60,60 0 $([int]($len -gt 30)) 1 $(Pt ($from + $len) 60) Z"); $w.FindName("e").Text = "Done by $($n.AddMinutes($Minutes).ToString("HH:mm"))" }
@@ -66,11 +67,21 @@ if ($Ask) {
 }
 if ($Border) {
     if (![IO.File]::Exists($grant)) { return }; $g = Get-Content -LiteralPath $grant -Raw | ConvertFrom-Json; $until = [datetime]$g.until
+    # Claude Code kills hand.ps1 on Stop but tells no hook, and Claude cannot clean up any more: read it from the log of the session that asked
+    # shortcut: the log is not a documented format; if it changes, the border stays until -Done or the time runs out
+    $log = if ($g.session) { Get-ChildItem "$($env:CLAUDE_CONFIG_DIR ?? "$HOME\.claude")\projects\*\$($g.session).jsonl" -ErrorAction Ignore | Select -First 1 }; $script:pos = $log.Length
+    function Stopped { if (!$log) { return $false }
+        $s = [IO.File]::Open($log.FullName, "Open", "Read", "ReadWrite, Delete"); try { if ($s.Length -le $script:pos) { return $false }; $s.Position = $script:pos; $b = (New-Object IO.BinaryReader $s).ReadBytes($s.Length - $script:pos) } finally { $s.Dispose() }
+        $end = [Array]::LastIndexOf($b, [byte]10) + 1; $script:pos += $end      # only whole lines
+        foreach ($l in [Text.Encoding]::UTF8.GetString($b, 0, $end).Split("`n")) { if ($l.Contains("[Request interrupted by user")) { $o = $l | ConvertFrom-Json
+            if ($o.type -eq "user" -and ($o.message.content | ? { $_.type -eq "text" -and "$($_.text)".StartsWith("[Request interrupted by user") })) { return $true } } }
+        $false }
     # one blurred line round the screen: a soft glow, no hard edge and no seams in the corners
     $f = Window "<Window Left='0' Top='0' Width='$([Windows.SystemParameters]::PrimaryScreenWidth)' Height='$([Windows.SystemParameters]::PrimaryScreenHeight)' IsHitTestVisible='False'><Grid x:Name='g' Opacity='0'><Rectangle Margin='-12' Stroke='#6EE7B7' StrokeThickness='20' RadiusX='26' RadiusY='26'><Rectangle.Effect><BlurEffect Radius='34'/></Rectangle.Effect></Rectangle></Grid></Window>"
     function Fade($to) { if ($script:now -ne $to) { $script:now = $to; $f.FindName("g").BeginAnimation([Windows.UIElement]::OpacityProperty, (New-Object Windows.Media.Animation.DoubleAnimation $to, ([Windows.Duration][TimeSpan]::FromMilliseconds(500)))) } }
     [W]::Style((Handle $f), $true); [W]::SetWindowDisplayAffinity((Handle $f), 0x11) | Out-Null
-    $tick = { if (![IO.File]::Exists($grant) -or (Get-Date) -gt $until) { if ($script:now -eq 0) { if (++$script:out -gt 2) { [Windows.Threading.Dispatcher]::CurrentDispatcher.InvokeShutdown() } }; Fade 0; return }
+    $tick = { try { if (Stopped) { Remove-Item -LiteralPath $grant, $paused -ErrorAction Ignore } } catch { }
+        if (![IO.File]::Exists($grant) -or (Get-Date) -gt $until) { if ($script:now -eq 0) { if (++$script:out -gt 2) { [Windows.Threading.Dispatcher]::CurrentDispatcher.InvokeShutdown() } }; Fade 0; return }
         Fade $(if ([IO.File]::Exists($paused)) { .3 } else { .8 }) }
     & $tick; $f.Show(); $tm = New-Object Windows.Threading.DispatcherTimer; $tm.Interval = [TimeSpan]::FromMilliseconds(300); $tm.Add_Tick($tick); $tm.Start(); [Windows.Threading.Dispatcher]::Run()
 }

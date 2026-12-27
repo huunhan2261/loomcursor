@@ -57,7 +57,7 @@ Never write or change the approval file yourself, and never press the buttons of
 2. `shot` into a temporary folder and read it. Numbers in the picture = numbers to click (check the picture's size: if it is shown smaller, multiply). `list OK` gives the exact middle of a named control: better than guessing from the picture.
 3. One small step per call, ending with `shot`. Look before the next step. Never chain clicks through windows not seen yet.
 4. An unexpected window: read it and handle it as in part 2.
-5. The user says stop in the chat, or the output says "the user stopped it": the job is over. No more input, run `job.ps1 -Done`, say in the chat where it stopped.
+5. The user says stop in the chat, or the output says "the user stopped it": the job is over. No more input, run `job.ps1 -Done`, say in the chat where it stopped. Stop or Esc in Claude Code takes the approval away by itself: go on only if the user says so, and ask again with `job.ps1 -Ask`.
 6. "paused … went on" in the output: someone touched the mouse. Take a `shot` and check the last step before the next one. If the output says it stopped (window changed, a drag broken off, the PC in use for 8 minutes), look, put things right and go on; if the user is clearly working on the PC, wait and try again later.
 7. Check the result outside the clicks (the file exists, the data is there), then report what was done, what changed, what you decided on your own, what was left, and that the mouse is free again.
 

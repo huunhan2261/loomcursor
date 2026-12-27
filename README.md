@@ -26,7 +26,7 @@ If an API or a command can do the job, Claude uses that first. It is faster.
 | read before it starts | press **Show steps**, the countdown stops |
 | refuse | press **Don't allow** |
 | pause | nudge the mouse |
-| stop | tell Claude in the chat, or press **Esc** in Claude Code |
+| stop | press **Stop** or **Esc** in Claude Code. The mouse stops and the glow goes off |
 
 ## Install
 

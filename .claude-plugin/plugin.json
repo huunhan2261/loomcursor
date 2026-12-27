@@ -1,6 +1,6 @@
 {
   "name": "loomcursor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Claude works almost any Windows program with the real mouse and keyboard. Made with architects and BIM people in mind: extra guidance for Revit, side by side with the pyRevit AI agent. Asks once per job in a dialog that allows itself after 5 seconds. A green glow shows when the PC is in use. Nudge the mouse to pause it.",
   "author": { "name": "ArchiLoom" },
   "keywords": ["revit", "bim", "architecture", "pyrevit", "windows", "mouse", "keyboard", "desktop-automation", "computer-use"]
