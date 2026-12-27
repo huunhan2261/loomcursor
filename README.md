@@ -1,7 +1,5 @@
 # LoomCursor
 
-*[Tiếng Việt](README.vi.md)*
-
 A Claude Code plugin for architects and BIM people on Windows. Claude works Revit and other BIM programs with your real mouse and keyboard, side by side with the pyRevit AI agent.
 
 ![The approval dialog](docs/dialog.png)
