@@ -89,7 +89,7 @@ Open an empty Notepad, then type in the Claude Code chat:
 
 What happens, step by step:
 
-<img src="docs/flow.png" width="600" alt="You ask Claude for something. If an API or a command can do it, the mouse is not needed. If not, a dialog asks. Allowed, or no answer in 15 seconds: the green glow goes on, and Claude looks at the screen and does one small step, again and again until it is finished. Then it checks the result and gives the PC back.">
+<img src="docs/flow.png" width="760" alt="You ask Claude. If an API or a command can do it, it is done without the mouse. If not, a dialog asks to use the mouse. No: the mouse stays yours. Yes, or no answer in 15 seconds: Claude looks at the screen, clicks or types one small step, and repeats until it is done. Then the PC is yours again.">
 
 *Drawn by LoomCursor itself, with the mouse, in a drawing app.*
 
