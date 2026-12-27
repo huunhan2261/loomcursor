@@ -30,14 +30,43 @@ If an API or a command can do the job, Claude uses that first. It is faster.
 
 ## Install
 
-You need Windows 10 or 11, Claude Code and PowerShell 7 (`winget install Microsoft.PowerShell`). In Claude Code:
+You need Windows 10 or 11 and [Claude Code](https://claude.com/claude-code).
+
+Type the commands in a **terminal** (press Start, type `powershell`, press Enter). Any folder is fine, you do not need `cd`. Run them one at a time and wait for each to finish.
+
+**1.** Install PowerShell 7. Skip this if you have it.
 
 ```
-/plugin marketplace add huunhan2261/loomcursor
-/plugin install loomcursor@loomcursor
+winget install Microsoft.PowerShell
 ```
 
-Then just ask, for example: "Tidy the door tags on sheet A-101 and export it to PDF."
+**2.** Add LoomCursor from GitHub.
+
+```
+claude plugin marketplace add huunhan2261/loomcursor
+```
+
+**3.** Install it.
+
+```
+claude plugin install loomcursor@loomcursor
+```
+
+**4.** Close Claude Code and open it again.
+
+**5.** Check it. This should list `loomcursor` as enabled.
+
+```
+claude plugin list
+```
+
+Prefer the Claude Code chat box? Steps 2 and 3 work there too: type `/plugin` instead of `claude plugin`.
+
+## First try
+
+Open an empty Notepad, then type in the Claude Code chat:
+
+> Take the mouse and type hello in Notepad. Do not save.
 
 ## Good to know
 
