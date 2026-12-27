@@ -89,9 +89,7 @@ Open an empty Notepad, then type in the Claude Code chat:
 
 What happens, step by step:
 
-<img src="docs/flow.png" width="760" alt="You ask Claude. If an API or a command can do it, it is done without the mouse. If not, a dialog asks to use the mouse. No: the mouse stays yours. Yes, or no answer in 15 seconds: Claude looks at the screen, clicks or types one small step, and repeats until it is done. Then the PC is yours again.">
-
-*Drawn by LoomCursor itself, with the mouse, in a drawing app.*
+<img src="docs/flow.png" width="860" alt="1. You ask Claude for something in your own words. 2. Claude asks to use your mouse: press Allow or Don't allow, no answer in 15 seconds means yes. 3. Claude moves the mouse and types, and the screen glows green. 4. Claude checks the result and the mouse is yours again. Touch the mouse to pause, press Stop above the chat box to stop at once.">
 
 The approval is a small file, `%LOCALAPPDATA%\loomcursor\grant.json`. Without it, `hand.ps1` does not click or type.
 
