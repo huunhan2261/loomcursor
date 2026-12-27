@@ -86,15 +86,19 @@ Open an empty Notepad, then type in the Claude Code chat:
 | **Script** `hand.ps1` | Takes screenshots, moves the mouse, clicks and types |
 | **Hook** `SessionEnd` | Runs by itself when a Claude Code session ends, and removes the approval that session asked for |
 
-How they work together:
+What happens, step by step:
 
-```
-You ask for something
-  -> Claude reads the skill
-  -> job.ps1 shows the dialog
-  -> allowed: job.ps1 saves the approval and turns the glow on
-  -> hand.ps1 checks the approval, then clicks and types   (repeats)
-  -> job.ps1 removes the approval and turns the glow off
+```mermaid
+flowchart TD
+    A["You ask Claude for something"] --> B{"Can an API or a command do it?"}
+    B -- yes --> C["Claude does it without the mouse"]
+    B -- no --> D["Dialog: may I use the mouse?"]
+    D -- "Don't allow" --> E["The mouse is not used"]
+    D -- "Allow, or no answer in 5 s" --> F["Green glow on"]
+    F --> G["Look at the screen"]
+    G --> H["Click or type one small step"]
+    H -- "not finished" --> G
+    H -- finished --> I["Check the result, glow off, PC is yours again"]
 ```
 
 The approval is a small file, `%LOCALAPPDATA%\loomcursor\grant.json`. Without it, `hand.ps1` does not click or type.
