@@ -88,18 +88,9 @@ Open an empty Notepad, then type in the Claude Code chat:
 
 What happens, step by step:
 
-```mermaid
-flowchart TD
-    A["You ask Claude for something"] --> B{"Can an API or a command do it?"}
-    B -- yes --> C["Claude does it without the mouse"]
-    B -- no --> D["Dialog: may I use the mouse?"]
-    D -- "Don't allow" --> E["The mouse is not used"]
-    D -- "Allow, or no answer in 5 s" --> F["Green glow on"]
-    F --> G["Look at the screen"]
-    G --> H["Click or type one small step"]
-    H -- "not finished" --> G
-    H -- finished --> I["Check the result, glow off, PC is yours again"]
-```
+<img src="docs/flow.png" width="600" alt="You ask Claude for something. If an API or a command can do it, the mouse is not needed. If not, a dialog asks. Allowed, or no answer in 5 seconds: the green glow goes on, and Claude looks at the screen and does one small step, again and again until it is finished. Then it checks the result and gives the PC back.">
+
+*Drawn by LoomCursor itself, with the mouse, in a drawing app.*
 
 The approval is a small file, `%LOCALAPPDATA%\loomcursor\grant.json`. Without it, `hand.ps1` does not click or type.
 
@@ -111,5 +102,5 @@ loomcursor/
   hooks/hooks.json         the hook
   skills/take-the-mouse/   SKILL.md, job.ps1, hand.ps1
   tests/                   checks for developers
-  docs/                    the picture above
+  docs/                    the pictures above
 ```
